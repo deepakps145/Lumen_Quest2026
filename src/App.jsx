@@ -9,12 +9,17 @@ import {
   Facebook
 } from 'lucide-react'
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+
+// --- Pages ---
 import Home from './pages/Home.jsx';
 import Login from './pages/User/Login.jsx';
 import Signup from './pages/User/Signup.jsx';
 import UserDashboard from './pages/User/Dashboard.jsx';
+
+// ✅ Your new pages
 import MySubscriptions from './pages/User/MySubscriptions.jsx';
 import Recommendations from './pages/User/Recommendations.jsx';
+
 import Profile from './pages/User/Profile.jsx';
 import AdminLogin from './pages/Admin/Login.jsx';
 import AdminDashboard from './pages/Admin/Dashboard.jsx';
@@ -111,24 +116,25 @@ function App() {
         <div className="min-h-full relative bg-white dark:bg-slate-900 text-slate-900 dark:text-white transition-colors">
           <BackgroundFX />
           <NavBar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/user/login" element={<Login />} />
-          <Route path="/user/signup" element={<Signup />} />
-          
-          {/* User Routes */}
-          <Route path="/user/dashboard" element={<UserDashboard />} />
-          <Route path="/user/subscriptions" element={<MySubscriptions />} />
-          <Route path="/user/recommendations" element={<Recommendations />} />
-          <Route path="/user/profile" element={<Profile />} />
-          
-          {/* Admin Routes */}
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          <Route path="/admin/manage-plans" element={<ManagePlans />} />
-          <Route path="/admin/manage-discounts" element={<ManageDiscounts />} />
-          <Route path="/admin/analytics" element={<Analytics />} />
-        </Routes>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<Home />} />
+            <Route path="/user/login" element={<Login />} />
+            <Route path="/user/signup" element={<Signup />} />
+
+            {/* User Routes */}
+            <Route path="/user/dashboard" element={<UserDashboard />} />
+            <Route path="/user/subscriptions" element={<MySubscriptions />} />
+            <Route path="/user/recommendations" element={<Recommendations />} />
+            <Route path="/user/profile" element={<Profile />} />
+
+            {/* Admin Routes */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route path="/admin/manage-plans" element={<ManagePlans />} />
+            <Route path="/admin/manage-discounts" element={<ManageDiscounts />} />
+            <Route path="/admin/analytics" element={<Analytics />} />
+          </Routes>
           <Footer />
         </div>
       </Router>
