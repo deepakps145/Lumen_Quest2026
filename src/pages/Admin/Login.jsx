@@ -1,21 +1,44 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Button from '../../components/Button.jsx';
+import apiService from '../../services/apiService.js';
 
 export default function AdminLogin() {
   const [formData, setFormData] = useState({
     email: '',
     password: '',
   });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // TODO: Implement actual admin login logic
-    console.log('Admin login attempt:', formData);
-    
-    // For now, just navigate to admin dashboard
-    navigate('/admin/dashboard');
+    setError('');
+    setLoading(true);
+
+    try {
+      const result = await apiService.login({
+        email: formData.email,
+        password: formData.password
+      });
+
+      if (result === "Login Successfull" || result.includes("success")) {
+        // Store login state (you might want to use a more secure method)
+        localStorage.setItem('isAdminLoggedIn', 'true');
+        localStorage.setItem('adminEmail', formData.email);
+        
+        console.log('Admin login successful:', result);
+        navigate('/admin/dashboard');
+      } else {
+        setError(result || 'Login failed');
+      }
+    } catch (err) {
+      console.error('Admin login error:', err);
+      setError(err.message || 'Login failed. Please check your credentials.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -49,6 +72,12 @@ export default function AdminLogin() {
           </p>
         </div>
         <form className="mt-8 space-y-6 animate-slide-in-left" style={{ animationDelay: '400ms' }} onSubmit={handleSubmit}>
+          {error && (
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded animate-fade-in">
+              {error}
+            </div>
+          )}
+          
           <div className="rounded-md shadow-sm space-y-4">
             <div className="animate-slide-in-right" style={{ animationDelay: '600ms' }}>
               <label htmlFor="email" className="block text-sm font-medium text-gray-700">
@@ -105,16 +134,22 @@ export default function AdminLogin() {
           </div>
 
           <div>
-            <Button type="submit" variant="primary" size="lg" className="w-full">
-              Sign in as Admin
+            <Button 
+              type="submit" 
+              variant="primary" 
+              size="lg" 
+              className="w-full" 
+              disabled={loading}
+            >
+              {loading ? 'Signing in...' : 'Sign in as Admin'}
             </Button>
           </div>
 
           <div className="text-center">
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-gray-400">
               Need admin access?{' '}
-                            <a href="#" className="font-medium text-green-400 hover:text-green-300">
-                Need support? Contact admin
+              <a href="#" className="font-medium text-green-600 hover:text-green-500">
+                Contact support
               </a>
             </p>
           </div>
